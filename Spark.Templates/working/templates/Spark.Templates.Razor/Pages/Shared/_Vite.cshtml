@@ -1,14 +1,5 @@
-﻿@using Microsoft.Extensions.Hosting;
+@using Microsoft.Extensions.Hosting;
 @inject IWebHostEnvironment Env
 
-@if (Env.IsDevelopment())
-{
-    <script type="module" src="/@@vite/client"></script>
-    <link rel="stylesheet" href="/Assets/Css/app.css">
-    <script type="module" src="/Assets/Js/app.js"></script>
-}
-else
-{
-    <link rel="stylesheet" href="~/assets/app.css" />
-    <script type="module" src="~/assets/app.js"></script>
-}
+<link rel="stylesheet" vite-href="Assets/Css/app.css" />
+<script type="module" vite-src="Assets/Js/app.js"></script>

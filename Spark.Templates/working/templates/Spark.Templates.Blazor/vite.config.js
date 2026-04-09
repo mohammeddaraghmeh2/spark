@@ -22,6 +22,9 @@ const keyFilePath = path.join(baseFolder, `${certificateName}.key`);
 // Export Vite configuration
 export default defineConfig(async () => {
     // Ensure the certificate and key exist
+    if (!fs.existsSync(baseFolder)) {
+        fs.mkdirSync(baseFolder, { recursive: true });
+    }
     if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
         // Wait for the certificate to be generated
         await new Promise((resolve) => {

@@ -6,7 +6,7 @@ using Spark.Library.Routing;
 using Spark.Templates.Blazor.Application.Database;
 using Spark.Templates.Blazor.Application.Startup;
 using Spark.Templates.Blazor.Pages;
-using Vite.AspNetCore.Extensions;
+using Vite.AspNetCore;
 
 
 EnvManager.LoadConfig();
@@ -32,14 +32,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseViteDevMiddleware();
-}
+
 
 app.UseSerilogRequestLogging();
 app.UseStatusCodePagesWithRedirects("/status-code/{0}");
 app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseViteDevelopmentServer();
+}
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseStaticFiles();

@@ -1,4 +1,5 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@inject IWebHostEnvironment Env
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +9,7 @@
     <base href="/" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <Vite />
+
     <HeadOutlet />
 </head>
 
@@ -20,3 +22,4 @@
     <script src="_framework/blazor.web.js"></script>
 </body>
 </html>
+
